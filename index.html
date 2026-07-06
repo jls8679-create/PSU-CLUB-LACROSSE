@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penn State Club Lacrosse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#041E42;
+    --navy-deep:#020F21;
+    --white:#FFFFFF;
+    --steel:#C4CED4;
+    --turf:#2F5233;
+    --turf-bright:#3D6B41;
+    --chalk:#F5F5F0;
+    --ink:#0C1B2A;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--body); color:var(--ink); background:var(--chalk); line-height:1.5;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:var(--display); text-transform:uppercase; letter-spacing:0.02em;}
+
+  /* ---------- Mesh pattern signature ---------- */
+  .mesh-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(45deg, transparent 47%, rgba(255,255,255,0.08) 47%, rgba(255,255,255,0.08) 53%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, rgba(255,255,255,0.08) 47%, rgba(255,255,255,0.08) 53%, transparent 53%);
+    background-size:34px 34px;
+    pointer-events:none;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--navy); color:var(--white);
+    border-bottom:3px solid var(--turf);
+  }
+  .nav-wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .wordmark{font-family:var(--display); font-weight:700; font-size:1.15rem; letter-spacing:0.03em; display:flex; flex-direction:column; line-height:1.05;}
+  .wordmark span.small{font-size:0.6rem; font-weight:500; color:var(--steel); letter-spacing:0.18em;}
+  nav.primary{display:flex; align-items:center; gap:32px;}
+  nav.primary a{font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; padding:6px 2px; border-bottom:2px solid transparent; transition:border-color .2s ease;}
+  nav.primary a:hover, nav.primary a:focus-visible{border-color:var(--turf-bright);}
+  .btn{
+    display:inline-block; font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:0.06em;
+    padding:12px 26px; border-radius:2px; font-size:0.85rem; border:2px solid transparent; cursor:pointer; transition:transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .btn-primary{background:var(--turf-bright); color:var(--white);}
+  .btn-primary:hover{background:var(--turf); transform:translateY(-1px);}
+  .btn-outline{background:transparent; border-color:var(--white); color:var(--white);}
+  .btn-outline:hover{background:var(--white); color:var(--navy);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 70%);
+    color:var(--white); padding:96px 0 84px;
+  }
+  .hero .mesh-bg{opacity:.6; clip-path:polygon(45% 0, 100% 0, 100% 100%, 65% 100%);}
+  .hero-inner{position:relative; z-index:2; max-width:680px;}
+  .eyebrow{font-family:var(--display); font-size:0.8rem; letter-spacing:0.28em; color:var(--steel); margin-bottom:18px; display:block;}
+  .hero h1{font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:0.98; margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:var(--turf-bright);}
+  .hero p.lede{font-size:1.15rem; color:var(--steel); max-width:520px; margin-bottom:36px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* ---------- Stat bar ---------- */
+  .stat-bar{background:var(--turf); color:var(--white);}
+  .stat-bar .container{display:grid; grid-template-columns:repeat(3,1fr); gap:0;}
+  .stat{padding:26px 12px; text-align:center; border-left:1px solid rgba(255,255,255,0.2);}
+  .stat:first-child{border-left:none;}
+  .stat .num{font-family:var(--display); font-size:2.1rem; font-weight:700; display:block;}
+  .stat .label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.85);}
+
+  /* ---------- Section shared ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head .eyebrow{color:var(--turf);}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem); color:var(--navy);}
+  .section-head p{color:#42505E; margin-top:14px; font-size:1.02rem;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  .about-grid p{margin-bottom:16px; color:#324150;}
+  .about-panel{background:var(--navy); color:var(--white); padding:32px; border-radius:4px; position:relative; overflow:hidden;}
+  .about-panel .mesh-bg{opacity:.15;}
+  .about-panel h3{font-size:1.1rem; margin-bottom:14px; position:relative;}
+  .about-panel ul{list-style:none; position:relative;}
+  .about-panel li{padding:10px 0; border-top:1px solid rgba(255,255,255,0.15); font-size:0.92rem; color:var(--steel); display:flex; justify-content:space-between;}
+  .about-panel li:first-child{border-top:none;}
+  .about-panel li strong{color:var(--white); font-weight:600;}
+
+  /* ---------- Join ---------- */
+  .join{background:var(--navy); color:var(--white); position:relative; overflow:hidden;}
+  .join .mesh-bg{opacity:.2;}
+  .join-grid{position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .join-grid h2{color:var(--white);}
+  .join-grid .section-head p{color:var(--steel);}
+  .steps{list-style:none; counter-reset:step;}
+  .steps li{counter-increment:step; display:flex; gap:16px; padding:16px 0; border-top:1px solid rgba(255,255,255,0.15);}
+  .steps li:first-child{border-top:none;}
+  .steps li::before{content:counter(step); font-family:var(--display); font-weight:700; font-size:1.1rem; color:var(--turf-bright); flex-shrink:0;}
+  .steps li div strong{display:block; font-size:0.95rem; margin-bottom:4px;}
+  .steps li div span{font-size:0.85rem; color:var(--steel);}
+
+  form.join-form{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); padding:28px; border-radius:4px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--steel); margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; padding:12px 14px; background:rgba(255,255,255,0.95); border:none; border-radius:2px; font-family:var(--body); font-size:0.95rem; color:var(--ink);
+  }
+  .field input:focus, .field select:focus, a:focus-visible, button:focus-visible{outline:3px solid var(--turf-bright); outline-offset:2px;}
+  form.join-form .btn-primary{width:100%; padding:14px; margin-top:6px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep); color:var(--steel); padding:48px 0 28px;}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-grid .wordmark{color:var(--white);}
+  .footer-links{display:flex; gap:40px; flex-wrap:wrap;}
+  .footer-links h4{font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--white); margin-bottom:12px;}
+  .footer-links a{display:block; font-size:0.88rem; padding:4px 0; color:var(--steel);}
+  .footer-links a:hover{color:var(--white);}
+  .footer-bottom{padding-top:22px; font-size:0.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    nav.primary{position:fixed; top:76px; left:0; right:0; background:var(--navy); flex-direction:column; align-items:flex-start; padding:20px 24px; gap:18px; transform:translateY(-120%); transition:transform .25s ease; border-bottom:3px solid var(--turf);}
+    nav.primary.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    .about-grid, .join-grid{grid-template-columns:1fr;}
+    .stat-bar .container{grid-template-columns:1fr; row-gap:20px;}
+    .stat{border-left:none; border-top:1px solid rgba(255,255,255,0.2);}
+    .stat:first-child{border-top:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#top" class="wordmark">PENN STATE<span class="small">CLUB LACROSSE</span></a>
+    <nav class="primary" id="primaryNav">
+      <a href="#about">About</a>
+      <a href="#thon">THON</a>
+      <a href="#join">Join</a>
+      <a href="#contact">Contact</a>
+      <a href="#join" class="btn btn-primary" style="margin-left:8px;">Join the Team</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="mesh-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <span class="eyebrow">NCLL DIVISION I &middot; 6X NATIONAL CHAMPIONS</span>
+      <h1>PENN STATE CLUB LACROSSE</h1>
+      <p class="lede">Penn State Club Lacrosse is a 100% student-ran club where we are playing the best of the best. Players get to compete at a high level in the fall and spring. Join the brotherhood.</p>
+      <div class="hero-ctas">
+        <a href="#join" class="btn btn-primary">Join the Team</a>
+      </div>
+      <a href="https://www.instagram.com/psumclublax/" target="_blank" rel="noopener" style="display:inline-block; margin-top:22px; font-size:0.85rem; color:var(--steel); border-bottom:1px solid rgba(255,255,255,0.3); padding-bottom:2px;">Follow @psumclublax on Instagram &rarr;</a>
+    </div>
+  </section>
+
+  <div class="stat-bar">
+    <div class="container">
+      <div class="stat"><span class="num">6</span><span class="label">National Championships</span></div>
+      <div class="stat"><span class="num">3+</span><span class="label">Tournaments per Semester</span></div>
+      <div class="stat"><span class="num">100%</span><span class="label">Student Run</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:24px;">
+          <span class="eyebrow">ABOUT THE PROGRAM</span>
+          <h2>Club lacrosse, Big Ten intensity</h2>
+        </div>
+        <p>Penn State Club Lacrosse is a student-run team competing in the NCLL against programs from across the region. We practice both semesters 3x a week and travel to other schools to compete.</p>
+        <p>Whether you played all four years in high school or you're picking up a stick for the first time, tryouts are open to any Penn State student.</p>
+      </div>
+      <div class="about-panel">
+        <div class="mesh-bg" aria-hidden="true"></div>
+        <h3>Quick Facts</h3>
+        <ul>
+          <li><span>League</span><strong>NCLL Division I</strong></li>
+          <li><span>Home Field</span><strong>Panzer Stadium/West Turf IM Fields</strong></li>
+          <li><span>Practices</span><strong>Mon / Tue / Wed</strong></li>
+          <li><span>Dues</span><strong>~$250 / semester</strong></li>
+          <li><span>Tryouts</span><strong>TBD</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="thon" style="background:var(--white);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">PHILANTHROPY</span>
+        <h2>Fighting for the kids</h2>
+        <p>Beyond the field, Penn State Club Lacrosse is proud to be a THON organization. THON is Penn State's student-run philanthropy and the largest student-run fundraiser in the world, raising money for the fight against pediatric cancer through the Four Diamonds Fund.</p>
+        <p>Last year, combined Men's and Women's Club Lacrosse raised over $63,000 for the cause and were listed as a Top 10 general organization.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="mesh-bg" aria-hidden="true"></div>
+    <div class="container join-grid">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow" style="color:var(--turf-bright);">HOW TO JOIN</span>
+          <h2>Tryouts are open to every student</h2>
+          <p>No walk-on fee to try out. Bring your own stick, cleats, mouthguard, and gloves &mdash; helmets and pinnies are provided.</p>
+        </div>
+        <ul class="steps">
+          <li><div><strong>Fill out the interest form</strong><span>Takes two minutes &mdash; use the form to your right.</span></div></li>
+          <li><div><strong>Come to fall tryouts</strong><span>Dates &amp; times TBD — announced on Instagram before the semester starts.</span></div></li>
+          <li><div><strong>Make the roster</strong><span>Travel squad and developmental squad rosters post within 48 hours.</span></div></li>
+          <li><div><strong>Pay dues &amp; suit up</strong><span>~$250 covers league fees, gear, and travel for the semester.</span></div></li>
+        </ul>
+      </div>
+      <div class="join-form" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); padding:36px 28px; border-radius:4px; display:flex; flex-direction:column; align-items:flex-start; gap:16px;">
+        <h3 style="font-size:1.2rem; color:var(--white);">Ready to try out?</h3>
+        <p style="font-size:0.92rem; color:var(--steel);">Fill out our interest form and we'll reach out with tryout dates, times, and everything you need to bring.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdiOnBuOs2w4SecJ0cQoPW6VTfcE3KIkGD-CKranWY9xr5o1g/viewform?usp=header" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; text-align:center;">Fill Out Interest Form</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="wordmark">PENN STATE<span class="small">CLUB LACROSSE</span></a>
+        <p style="margin-top:14px; font-size:0.85rem; max-width:260px;">A student-run club sports program at Penn State University. Not affiliated with Penn State Athletics.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Site</h4>
+          <a href="#about">About</a>
+          <a href="#thon">THON</a>
+          <a href="#join">Join</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:jls8679@psu.edu">jls8679@psu.edu</a>
+          <a href="https://www.instagram.com/psumclublax/" target="_blank" rel="noopener">@psumclublax on Instagram</a>
+          <a href="#">Club Sports Office, State College, PA</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Penn State Club Lacrosse. All rights reserved.</span>
+      <span>Built by the team, for the team.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+</script>
+
+</body>
+</html>
